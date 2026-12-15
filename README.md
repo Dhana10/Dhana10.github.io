@@ -11,8 +11,17 @@ A fast, single-page, fully static portfolio — no build step, no dependencies. 
 ## Stack
 
 - Hand-written HTML + CSS + vanilla JS (single `index.html`)
-- Google Fonts (Space Grotesk, Inter, JetBrains Mono)
+- Google Fonts: Space Grotesk (headings) and Inter (body text)
 - Hosted free on **GitHub Pages**
+
+## Design
+
+- "Midnight & Mint" theme: violet main colour, mint accent for buttons, calm neutrals
+- Light and dark mode with a toggle (opens in dark mode; the visitor's choice is remembered)
+- All text meets WCAG AA contrast in both modes; keyboard friendly with a "Skip to content" link
+- Gentle scroll animations that switch off for visitors who prefer reduced motion
+- Link preview image for LinkedIn and other sites (`og-image.jpg`, 1200 × 627)
+- Icons: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`; photo also served as WebP (`avatar.webp`, `avatar-300.webp`)
 
 ## Local preview
 
