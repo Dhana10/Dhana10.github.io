@@ -29,14 +29,20 @@
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <!-- Apply the saved light/dark choice before the page paints (no flash). Default: dark. -->
+  <!-- Pick light or dark before the page paints (no flash): the visitor's saved
+       choice first, otherwise their device setting (dark if the browser can't tell). -->
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
       var d = document.documentElement;
-      d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      d.setAttribute('data-theme', t);
       d.classList.add('js');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F6F7FB' : '#0A0E1A');
     })();
   </script>
 
@@ -701,7 +707,7 @@
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
 
-      // Light / dark toggle (remembers the visitor's choice)
+      // Light / dark toggle: follows the device until the visitor picks one, then remembers it
       var themeBtn = document.getElementById('themeToggle');
       var themeMeta = document.querySelector('meta[name="theme-color"]');
       var applyTheme = function (t) {
@@ -715,6 +721,16 @@
         applyTheme(next);
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+      // If the device switches (e.g. phones that go dark at sunset), follow it,
+      // unless the visitor has already picked a theme with the button.
+      var deviceLight = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      var onDeviceChange = function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (err) {}
+        if (saved !== 'light' && saved !== 'dark') applyTheme(e.matches ? 'light' : 'dark');
+      };
+      if (deviceLight && deviceLight.addEventListener) deviceLight.addEventListener('change', onDeviceChange);
+      else if (deviceLight && deviceLight.addListener) deviceLight.addListener(onDeviceChange);
 
       // Mobile menu
       var menuBtn = document.getElementById('menuBtn');

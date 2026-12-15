@@ -17,7 +17,7 @@ A fast, single-page, fully static portfolio — no build step, no dependencies. 
 ## Design
 
 - "Midnight & Mint" theme: violet main colour, mint accent for buttons, calm neutrals
-- Light and dark mode with a toggle (opens in dark mode; the visitor's choice is remembered)
+- Light and dark mode that follows the visitor's device setting, plus a toggle to switch (the visitor's choice is remembered)
 - All text meets WCAG AA contrast in both modes; keyboard friendly with a "Skip to content" link
 - Gentle scroll animations that switch off for visitors who prefer reduced motion
 - Link preview image for LinkedIn and other sites (`og-image.jpg`, 1200 × 627)
