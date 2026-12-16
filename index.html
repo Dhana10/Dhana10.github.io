@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dhana Shekhar — AI Engineer · Generative &amp; Agentic AI</title>
-  <meta name="description" content="Dhana Shekhar — Senior AI Engineer building AI agents, RAG assistants and MCP-connected agents on Azure, AWS and GCP for FinTech and healthcare. Azure AI Engineer certified. New York City." />
+  <meta name="description" content="Dhana Shekhar — AI Engineer building AI agents, RAG assistants and MCP-connected agents on Azure, AWS and GCP for FinTech and healthcare. Azure AI Engineer certified. New York City." />
   <meta name="author" content="Jangampally Dhana Shekhar" />
   <meta name="keywords" content="AI Engineer, Generative AI Engineer, Agentic AI Engineer, AI agents, RAG, Model Context Protocol, MCP, LangGraph, CrewAI, Google ADK, LangChain, Azure AI Foundry, AWS Bedrock, Vertex AI, Kubernetes, MLOps" />
   <link rel="canonical" href="https://dhana10.github.io/" />
@@ -56,8 +56,7 @@
     "@type": "Person",
     "name": "Jangampally Dhana Shekhar",
     "alternateName": "Dhana Shekhar",
-    "jobTitle": "Senior AI Engineer",
-    "worksFor": { "@type": "Organization", "name": "National Datacare" },
+    "jobTitle": "AI Engineer",
     "url": "https://dhana10.github.io/",
     "image": "https://dhana10.github.io/avatar.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" },
@@ -296,6 +295,7 @@
     /* tags / badges */
     .tags{display:flex;flex-wrap:wrap;gap:8px}
     .tag{display:inline-flex;align-items:center;font-size:var(--fs-xs);font-weight:500;line-height:1.3;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:5px 10px;border-radius:8px}
+    .tag .logo{width:14px;height:14px;margin-right:6px;flex-shrink:0;fill:currentColor}
     .icon-tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--main-soft);color:var(--main);flex-shrink:0}
     .icon-tile .icon{width:22px;height:22px}
 
@@ -304,6 +304,11 @@
     .about-text p{color:var(--muted);max-width:64ch}
     .about-text p+p{margin-top:1.15em}
     .about-text b{color:var(--text)}
+    .text-link{display:inline-flex;align-items:center;gap:8px;margin-top:1.4em;padding:4px 0;font-size:var(--fs-sm);font-weight:600;color:var(--main);border-radius:6px}
+    .text-link .icon{width:18px;height:18px}
+    .text-link .arrow{width:15px;height:15px;transition:transform .2s var(--ease)}
+    .text-link:hover{text-decoration:underline;text-underline-offset:4px}
+    .text-link:hover .arrow{transform:translate(2px,-2px)}
     .facts{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:6px 24px;box-shadow:var(--shadow)}
     .fact{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--border)}
     .fact:last-child{border-bottom:0}
@@ -328,38 +333,18 @@
     .cred-grid .job-points span{display:block;margin-top:2px}
     @media (max-width:760px){.skills-grid.cred-grid{grid-template-columns:1fr}}
 
-    /* ---------- Experience timeline ---------- */
-    .timeline{position:relative;display:grid;gap:24px;padding-left:44px}
-    .timeline::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(to bottom,var(--main),var(--border) 85%)}
-    .tl-item{position:relative}
-    .tl-dot{position:absolute;left:-44px;top:26px;width:28px;height:28px;border-radius:50%;background:var(--section-bg);border:2px solid var(--main);display:grid;place-items:center}
-    .tl-dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--main)}
-    .tl-item.current .tl-dot{border-color:var(--accent)}
-    .tl-item.current .tl-dot::after{background:var(--accent);animation:pulse 2.4s ease-out infinite}
-    .job{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(22px,3vw,32px);transition:border-color .25s}
-    .job:hover{border-color:color-mix(in srgb,var(--main) 40%,var(--border))}
-    .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px;margin-bottom:6px}
-    .job h3{font-size:clamp(1.1875rem,1.1rem + .4vw,1.375rem);font-weight:600}
-    .job h3 span{color:var(--main)}
-    .when{font-size:var(--fs-xs);font-weight:600;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:5px 11px;border-radius:999px;white-space:nowrap}
-    .ctx{color:var(--muted);font-size:var(--fs-sm);margin-bottom:18px}
+    /* bullet lists (certifications & education) */
     .job-points{display:grid;gap:11px;margin-bottom:22px}
     .job-points li{position:relative;padding-left:24px;color:var(--muted);font-size:1rem;line-height:1.6}
     .job-points li::before{content:"";position:absolute;left:4px;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
     .job-points b{color:var(--text)}
-    @media (max-width:600px){
-      .timeline{padding-left:30px}
-      .timeline::before{left:8px}
-      .tl-dot{left:-30px;width:18px;height:18px;top:28px}
-      .tl-dot::after{width:6px;height:6px}
-    }
 
     /* "How I build AI agents" steps */
     .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
     .step{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 18px}
     .step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-14px;width:14px;height:2px;background:var(--border-strong)}
     .step .n{display:inline-block;font-size:var(--fs-xs);font-weight:600;color:var(--main);letter-spacing:.02em;margin-bottom:10px}
-    .step h4{font-size:1.0625rem;font-weight:600;margin-bottom:6px}
+    .step h3{font-size:1.0625rem;font-weight:600;margin-bottom:6px}
     .step p{font-size:var(--fs-sm);color:var(--muted);line-height:1.55}
     @media (max-width:1060px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step::after{display:none}}
     @media (max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -413,9 +398,9 @@
     /* ---------- Respect "reduce motion" ---------- */
     @media (prefers-reduced-motion:reduce){
       .js .reveal{opacity:1;transform:none;transition:none}
-      .pulse,.tl-item.current .tl-dot::after{animation:none}
-      .btn,.card,.skill,.job,.code-link .arrow{transition:none}
-      .btn:hover,.card:hover,.skill:hover,.card:hover .arrow{transform:none}
+      .pulse{animation:none}
+      .btn,.card,.skill,.code-link .arrow,.text-link .arrow{transition:none}
+      .btn:hover,.card:hover,.skill:hover,.card:hover .arrow,.text-link:hover .arrow{transform:none}
     }
 
     /* ---------- Printing / "Save as PDF": always light, nothing hidden ---------- */
@@ -428,7 +413,7 @@
       .skip,#themeToggle,.menu-btn,.hero::before,.hero::after,.contact-card::before{display:none}
       .js .reveal{opacity:1!important;transform:none!important}
       .section{padding:32px 0}
-      .card,.skill,.job,.step,.facts{break-inside:avoid}
+      .card,.skill,.step,.facts{break-inside:avoid}
     }
   </style>
 </head>
@@ -460,6 +445,8 @@
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5v-2A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
     <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8v-13M4.5 12c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01M11.5 7.5h5M11.5 16.5h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5M12 3.5C9.6 5.8 8.4 8.7 8.4 12s1.2 6.2 3.6 8.5"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a6.5 6.5 0 0 1 3 5.8"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-5M21.5 9v5.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
@@ -477,7 +464,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#approach">Approach</a></li>
           <li><a href="#work">Work</a></li>
           <li><a href="#contact" class="nav-cta">Get in touch</a></li>
         </ul>
@@ -528,12 +515,13 @@
         <div class="sec-head reveal"><h2>About</h2></div>
         <div class="about-grid">
           <div class="about-text reveal">
-            <p>I'm a <b>Senior AI Engineer at National Datacare</b>, modernizing a senior-care FinTech platform on Azure. I built the <b>internal AI platform on AKS</b> that developers use to ship AI agents, and production AI apps like Compliance Engine, Product Assistant, Project Assistant and the Throughline incident co-pilot.</p>
-            <p>Before that, I was an <b>AI Engineer at Capital One</b>, building a GenAI banking platform with RAG and multi-agent workflows on AWS, and a <b>Machine Learning Engineer at Cigna</b>, shipping patient-outcome models and MLOps pipelines under HIPAA. That mix is why my agents come with <b>evaluations, guardrails and human approval gates</b>, not just a good demo.</p>
-            <p>I partner with product, engineering, operations, risk and compliance teams to turn business problems into <b>secure, scalable AI products running in production</b>.</p>
+            <p>I'm an <b>AI Engineer</b> modernizing a senior-care FinTech platform on Azure. I built the <b>internal AI platform on AKS</b> that developers use to ship AI agents, and production AI apps like Compliance Engine, Product Assistant, Project Assistant and the Throughline incident co-pilot.</p>
+            <p>Before that, I built a <b>GenAI banking platform</b> with RAG and multi-agent workflows on AWS, and shipped <b>patient-outcome ML models</b> and MLOps pipelines in healthcare under HIPAA. That mix is why my agents come with <b>evaluations, guardrails and human approval gates</b>, not just a good demo.</p>
+            <p>I design <b>MCP architecture</b>, building MCP servers, clients, tools and resources that connect LLM apps and agents to enterprise systems. I partner with product, engineering, operations, risk and compliance teams to turn business problems into <b>secure, scalable AI products running in production</b>, following AI governance and enterprise security standards.</p>
+            <a class="text-link" href="resume.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Full work history is in my résumé<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
           <dl class="facts reveal">
-            <div class="fact"><dt>Role</dt><dd>Senior AI Engineer</dd></div>
+            <div class="fact"><dt>Role</dt><dd>AI Engineer</dd></div>
             <div class="fact"><dt>Focus</dt><dd>AI agents · RAG · MCP</dd></div>
             <div class="fact"><dt>Experience</dt><dd>4+ years in AI/ML</dd></div>
             <div class="fact"><dt>Domains</dt><dd>FinTech · Banking · Healthcare</dd></div>
@@ -551,111 +539,66 @@
         <div class="skills-grid">
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span><h3>Agentic AI</h3></div>
-            <ul class="tags"><li class="tag">Model Context Protocol (MCP)</li><li class="tag">LangGraph</li><li class="tag">CrewAI</li><li class="tag">Google ADK</li><li class="tag">Multi-agent workflows</li><li class="tag">Tool calling</li><li class="tag">n8n</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#modelcontextprotocol"/></svg>Model Context Protocol (MCP)</li><li class="tag">MCP servers &amp; clients</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#langgraph"/></svg>LangGraph</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#crewai"/></svg>CrewAI</li><li class="tag">Google ADK</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#n8n"/></svg>n8n</li><li class="tag">browser-use</li><li class="tag">Multi-agent workflows</li><li class="tag">Tool calling</li></ul>
           </article>
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span><h3>LLMs &amp; RAG</h3></div>
-            <ul class="tags"><li class="tag">GPT</li><li class="tag">Claude</li><li class="tag">RAG</li><li class="tag">Vector databases</li><li class="tag">LangChain</li><li class="tag">Hugging Face</li><li class="tag">Transformers</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#claude"/></svg>Claude</li><li class="tag">GPT</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#langchain"/></svg>LangChain</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#huggingface"/></svg>Hugging Face</li><li class="tag">Transformers</li><li class="tag">RAG</li><li class="tag">Vector databases</li><li class="tag">Prompt engineering</li><li class="tag">Inference optimization</li></ul>
           </article>
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Evals &amp; safety</h3></div>
-            <ul class="tags"><li class="tag">LLM evaluation</li><li class="tag">Guardrails</li><li class="tag">Prompt-injection defense</li><li class="tag">Human-in-the-loop</li><li class="tag">PII/PHI redaction</li><li class="tag">HIPAA</li></ul>
+            <ul class="tags"><li class="tag">LLM evaluation</li><li class="tag">Guardrails</li><li class="tag">Prompt-injection defense</li><li class="tag">Human-in-the-loop</li><li class="tag">PII/PHI redaction</li><li class="tag">AI governance</li><li class="tag">HIPAA</li></ul>
           </article>
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-cpu"/></svg></span><h3>Machine learning</h3></div>
-            <ul class="tags"><li class="tag">Scikit-learn</li><li class="tag">XGBoost</li><li class="tag">LightGBM</li><li class="tag">TensorFlow</li><li class="tag">PyTorch</li><li class="tag">SHAP / LIME</li><li class="tag">Time series</li></ul>
-          </article>
-          <article class="skill reveal">
-            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-cloud"/></svg></span><h3>Cloud</h3></div>
-            <ul class="tags"><li class="tag">Azure AI Foundry</li><li class="tag">AKS</li><li class="tag">Container Apps</li><li class="tag">Service Bus</li><li class="tag">AWS Bedrock</li><li class="tag">SageMaker</li><li class="tag">Lambda</li><li class="tag">GCP Vertex AI</li><li class="tag">Cloudflare Workers</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#scikitlearn"/></svg>Scikit-learn</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#tensorflow"/></svg>TensorFlow</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#pytorch"/></svg>PyTorch</li><li class="tag">XGBoost</li><li class="tag">LightGBM</li><li class="tag">SHAP / LIME</li><li class="tag">Time series (Prophet, ARIMA, TFT)</li></ul>
           </article>
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-flow"/></svg></span><h3>MLOps &amp; DevOps</h3></div>
-            <ul class="tags"><li class="tag">MLflow</li><li class="tag">Apache Airflow</li><li class="tag">Docker</li><li class="tag">Kubernetes</li><li class="tag">Terraform</li><li class="tag">Bicep</li><li class="tag">GitHub Actions</li><li class="tag">Argo CD</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#mlflow"/></svg>MLflow</li><li class="tag">Apache Airflow</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#docker"/></svg>Docker</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#kubernetes"/></svg>Kubernetes</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#helm"/></svg>Helm</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#terraform"/></svg>Terraform</li><li class="tag">Bicep</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#githubactions"/></svg>GitHub Actions</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#argo"/></svg>Argo CD</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#kong"/></svg>Kong API gateway</li><li class="tag">LLMOps</li></ul>
           </article>
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg></span><h3>Data engineering</h3></div>
-            <ul class="tags"><li class="tag">ETL pipelines</li><li class="tag">Data lakehouse</li><li class="tag">OLTP / OLAP</li><li class="tag">Azure Data Factory</li><li class="tag">AWS Glue</li><li class="tag">Snowflake</li></ul>
+            <ul class="tags"><li class="tag">ETL pipelines</li><li class="tag">Data lakehouse</li><li class="tag">OLTP / OLAP</li><li class="tag">PySpark</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#snowflake"/></svg>Snowflake</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#sqlite"/></svg>SQLite</li><li class="tag">Power BI</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#plotly"/></svg>Plotly</li></ul>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-cloud"/></svg></span><h3>Microsoft Azure</h3></div>
+            <ul class="tags"><li class="tag">AI Foundry</li><li class="tag">AKS</li><li class="tag">Container Apps</li><li class="tag">App Service</li><li class="tag">Service Bus</li><li class="tag">Front Door</li><li class="tag">Key Vault</li><li class="tag">Data Factory</li><li class="tag">Azure Monitor</li><li class="tag">Entra ID</li></ul>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span><h3>AWS</h3></div>
+            <ul class="tags"><li class="tag">Bedrock</li><li class="tag">SageMaker</li><li class="tag">Lambda</li><li class="tag">EC2</li><li class="tag">S3</li><li class="tag">Glue</li><li class="tag">RDS</li><li class="tag">SQS</li><li class="tag">SNS</li></ul>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span><h3>Google Cloud &amp; Cloudflare</h3></div>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#googlecloud"/></svg>Vertex AI</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#cloudflareworkers"/></svg>Cloudflare Workers</li><li class="tag">R2 storage</li><li class="tag">DNS</li><li class="tag">CDN</li></ul>
           </article>
           <article class="skill reveal">
             <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span><h3>Languages &amp; frameworks</h3></div>
-            <ul class="tags"><li class="tag">Python</li><li class="tag">SQL</li><li class="tag">Java</li><li class="tag">R</li><li class="tag">C++</li><li class="tag">Linux</li><li class="tag">FastAPI</li><li class="tag">Flask</li><li class="tag">Django</li><li class="tag">Spring Boot</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#python"/></svg>Python</li><li class="tag">SQL</li><li class="tag">Java</li><li class="tag">R</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#cplusplus"/></svg>C++</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#linux"/></svg>Linux</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#fastapi"/></svg>FastAPI</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#flask"/></svg>Flask</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#django"/></svg>Django</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#springboot"/></svg>Spring Boot</li><li class="tag">REST APIs</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#react"/></svg>React</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#htmx"/></svg>HTMX</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#jinja"/></svg>Jinja2</li><li class="tag">.NET Aspire</li></ul>
           </article>
           <article class="skill reveal">
-            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span><h3>Dev tools &amp; collaboration</h3></div>
-            <ul class="tags"><li class="tag">Claude Code</li><li class="tag">Cursor</li><li class="tag">Grok Build</li><li class="tag">GitHub Copilot</li><li class="tag">Codex</li><li class="tag">GitHub</li><li class="tag">Linear</li><li class="tag">Slack</li><li class="tag">Microsoft Teams</li><li class="tag">Jira</li></ul>
+            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"/></svg></span><h3>AI-assisted development</h3></div>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#claudecode"/></svg>Claude Code</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#cursor"/></svg>Cursor</li><li class="tag">Grok Build</li><li class="tag">GitHub Copilot</li><li class="tag">Codex</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#coderabbit"/></svg>CodeRabbit</li></ul>
+          </article>
+          <article class="skill reveal">
+            <div class="skill-head"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span><h3>Collaboration &amp; tools</h3></div>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#github"/></svg>GitHub</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#linear"/></svg>Linear</li><li class="tag">Slack</li><li class="tag">Microsoft Teams</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#jira"/></svg>Jira</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#datadog"/></svg>Datadog</li><li class="tag">Aikido Security</li></ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
+    <!-- APPROACH -->
+    <section id="approach" class="section">
       <div class="wrap">
-        <div class="sec-head reveal"><h2>Experience</h2></div>
-        <ol class="timeline">
-          <li class="tl-item current reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <article class="job">
-              <div class="job-head"><h3>Senior AI Engineer · <span>National Datacare</span></h3><span class="when">Mar 2026 — Present</span></div>
-              <p class="ctx">Senior-care FinTech platform on Azure · AI applications, platform infrastructure, legacy migration and data pipelines</p>
-              <ul class="job-points">
-                <li><b>Internal AI platform:</b> built on Azure Kubernetes Service (AKS) so developers can build and ship AI agents and AI products, with self-service building blocks for RAG, vector search, MCP tool access and agent frameworks (Google ADK, LangGraph).</li>
-                <li><b>Compliance Engine:</b> an AI application (Python and LLMs on Azure AI Foundry) that checks senior living communities' documents against regulatory requirements and flags gaps before regulators review them.</li>
-                <li><b>Product Assistant:</b> a GenAI RAG assistant that indexes the documentation for Compliance Engine, Engagement &amp; Enablement and the Resident Fund Management System (RFMS) into a vector database, so customers get accurate answers on how to use each product.</li>
-                <li><b>Project Assistant:</b> connects LLMs through MCP to GitHub, Linear, Microsoft Teams, Slack and Datadog Bits AI SRE, helping developers get architecture answers, plan work and troubleshoot issues.</li>
-                <li><b>Throughline:</b> an event-driven AI incident co-pilot that ingests webhooks from GitHub, Azure Monitor and Aikido and writes grounded incident summaries; backed by 33 automated tests and running in production.</li>
-                <li><b>Production-ready LLM features:</b> automated evaluations in GitHub Actions that block changes which lower answer quality, plus guardrails that stop prompt injection, redact secrets, require human approval for write actions and log every tool call.</li>
-                <li><b>GPU model serving:</b> Python inference services on dedicated AKS GPU node pools, autoscaled with KEDA on queue depth and Prometheus metrics, with scale-to-zero so costly GPU capacity follows real demand.</li>
-                <li><b>Infrastructure delivery:</b> Terraform, Bicep and Helm through GitHub Actions (OIDC to Azure, no stored secrets) and Argo CD GitOps, with CodeRabbit AI review and Aikido security scans on every pull request.</li>
-                <li><b>Legacy migration:</b> moved significant workloads from an on-premises Visual FoxPro and .NET 4.8 system to 13 Azure-native .NET 10 Aspire services (676 APIs) through phased cutovers, health checks and rollback plans.</li>
-                <li><b>Data pipelines:</b> Python and SQL pipelines that bring client data in through SFTP and APIs to Azure databases (OLTP) and a data lakehouse (OLAP), giving analytics teams clean, query-ready data without slowing production.</li>
-              </ul>
-              <ul class="tags"><li class="tag">AKS</li><li class="tag">Azure AI Foundry</li><li class="tag">RAG</li><li class="tag">MCP</li><li class="tag">LangGraph</li><li class="tag">Google ADK</li><li class="tag">KEDA</li><li class="tag">Terraform</li><li class="tag">Argo CD</li></ul>
-            </article>
-          </li>
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <article class="job">
-              <div class="job-head"><h3>AI Engineer · <span>Capital One</span></h3><span class="when">Jun 2024 — Mar 2026</span></div>
-              <p class="ctx">Finance &amp; banking · AWS</p>
-              <ul class="job-points">
-                <li><b>GenAI banking intelligence platform:</b> led development for customer query automation, financial document parsing and compliance validation using GPT APIs, LangChain and Hugging Face Transformers.</li>
-                <li><b>RAG pipelines:</b> integrated LangChain with vector databases to make answers to customer queries more accurate and relevant.</li>
-                <li><b>Multi-agent workflows:</b> used CrewAI and LangGraph to orchestrate financial compliance tasks and document automation.</li>
-                <li><b>MCP proof of concept:</b> piloted multi-agent orchestration to automate compliance checks and document workflows in financial operations.</li>
-                <li><b>n8n proof of concept:</b> automated KYC and claims verification workflows connected to external APIs, reducing manual processing time.</li>
-                <li><b>AI-assisted development:</b> used GitHub Copilot to speed up Python scripting, SQL optimization and workflow automation, and built a Cursor proof of concept for AI-assisted debugging and collaborative coding.</li>
-                <li><b>Data &amp; analytics:</b> built ETL pipelines with AWS Glue, S3 and Lambda for structured and unstructured banking data, and applied descriptive analytics and text summarization to unstructured financial records.</li>
-              </ul>
-              <ul class="tags"><li class="tag">GPT</li><li class="tag">LangChain</li><li class="tag">RAG</li><li class="tag">CrewAI</li><li class="tag">LangGraph</li><li class="tag">MCP</li><li class="tag">n8n</li><li class="tag">AWS Glue</li></ul>
-            </article>
-          </li>
-          <li class="tl-item reveal">
-            <span class="tl-dot" aria-hidden="true"></span>
-            <article class="job">
-              <div class="job-head"><h3>Machine Learning Engineer · <span>Cigna</span></h3><span class="when">Jan 2022 — Dec 2023</span></div>
-              <p class="ctx">Healthcare · patient outcome prediction, risk scoring and early disease detection · Azure</p>
-              <ul class="job-points">
-                <li>Built and deployed ML pipelines with Scikit-learn, XGBoost, LightGBM, TensorFlow and PyTorch for patient-outcome prediction, risk scoring and early disease detection.</li>
-                <li>Analyzed ICU vitals and longitudinal patient records with Prophet, ARIMA and TFT, enabling predictive interventions and better resource allocation.</li>
-                <li>Ran MLOps end to end with MLflow, Docker, Kubernetes (AKS) and Apache Airflow for reproducibility, automated retraining and scalable deployment, with Azure infrastructure automated in Terraform.</li>
-                <li>Served models through FastAPI APIs integrated with hospital EHR systems, delivering real-time patient risk scores and alerts.</li>
-                <li>Applied HIPAA safeguards (PII/PHI redaction, adversarial testing, human-in-the-loop review) and explainability with SHAP, LIME and PDP to support clinician trust and audit compliance.</li>
-                <li>Built ETL pipelines with Azure Data Factory, SQL and Snowflake, and Power BI and Plotly dashboards for patient outcomes and hospital KPIs.</li>
-              </ul>
-              <ul class="tags"><li class="tag">PyTorch</li><li class="tag">XGBoost</li><li class="tag">MLflow</li><li class="tag">Airflow</li><li class="tag">AKS</li><li class="tag">FastAPI</li><li class="tag">HIPAA</li></ul>
-            </article>
-          </li>
-        </ol>
-
-        <h3 class="sub-head reveal">How I build AI agents</h3>
+        <div class="sec-head reveal"><h2>How I build AI agents</h2></div>
         <ol class="steps">
-          <li class="step reveal"><span class="n">01 · Ground</span><h4>Give it the right context</h4><p>RAG and vector search over real documents, so answers come from sources, not guesses.</p></li>
-          <li class="step reveal"><span class="n">02 · Equip</span><h4>Give it safe tools</h4><p>MCP tool access and agent frameworks like LangGraph and Google ADK, with clear, narrow permissions.</p></li>
-          <li class="step reveal"><span class="n">03 · Supervise</span><h4>Keep a human in the loop</h4><p>Guardrails against prompt injection, secrets redacted, and human approval before any write action.</p></li>
-          <li class="step reveal"><span class="n">04 · Measure</span><h4>Evaluate honestly</h4><p>Automated evaluations in CI that block changes which lower answer quality.</p></li>
-          <li class="step reveal"><span class="n">05 · Ship</span><h4>Deploy like software</h4><p>GitOps, infrastructure as code, and AI review plus security scans on every pull request.</p></li>
+          <li class="step reveal"><span class="n">01 · Ground</span><h3>Give it the right context</h3><p>RAG and vector search over real documents, so answers come from sources, not guesses.</p></li>
+          <li class="step reveal"><span class="n">02 · Equip</span><h3>Give it safe tools</h3><p>MCP tool access and agent frameworks like LangGraph and Google ADK, with clear, narrow permissions.</p></li>
+          <li class="step reveal"><span class="n">03 · Supervise</span><h3>Keep a human in the loop</h3><p>Guardrails against prompt injection, secrets redacted, and human approval before any write action.</p></li>
+          <li class="step reveal"><span class="n">04 · Measure</span><h3>Evaluate honestly</h3><p>Automated evaluations in CI that block changes which lower answer quality.</p></li>
+          <li class="step reveal"><span class="n">05 · Ship</span><h3>Deploy like software</h3><p>GitOps, infrastructure as code, and AI review plus security scans on every pull request.</p></li>
         </ol>
       </div>
     </section>
@@ -669,22 +612,22 @@
             <div class="card-top"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span><span class="card-lang">Agentic AI</span></div>
             <h3>Statement Pilot</h3>
             <p>AI bank statement automation for about 9,000 corporate bank accounts. It uses bank APIs and SFTP first and browser automation only as a fallback, sends MFA and one-time-code checks to a human review queue, and keeps credentials only as Azure Key Vault references.</p>
-            <ul class="tags"><li class="tag">Python</li><li class="tag">FastAPI</li><li class="tag">React</li><li class="tag">Claude</li><li class="tag">Azure</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#python"/></svg>Python</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#fastapi"/></svg>FastAPI</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#react"/></svg>React</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#claude"/></svg>Claude</li><li class="tag">Azure</li></ul>
             <div class="card-foot"><span class="org"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>Featured project</span></div>
           </article>
           <article class="card reveal">
             <div class="card-top"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span><span class="card-lang">Agentic · MCP</span></div>
             <h3>Throughline</h3>
             <p>AI incident assistant. It groups alerts from GitHub, Azure Monitor and Aikido into one incident view and uses Claude to write plain-English summaries grounded in those alerts, with extra context from GitHub MCP and Aikido MCP. 33 passing tests.</p>
-            <ul class="tags"><li class="tag">Python</li><li class="tag">Claude</li><li class="tag">MCP</li><li class="tag">HTMX</li><li class="tag">AKS</li></ul>
-            <div class="card-foot"><span class="org"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Professional work · National Datacare</span></div>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#python"/></svg>Python</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#claude"/></svg>Claude</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#modelcontextprotocol"/></svg>MCP</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#htmx"/></svg>HTMX</li><li class="tag">AKS</li></ul>
+            <div class="card-foot"><span class="org"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Professional work</span></div>
           </article>
           <article class="card reveal">
             <div class="card-top"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span><span class="card-lang">RAG · MCP</span></div>
             <h3>Product &amp; Project Assistants</h3>
             <p>Two LLM assistants. Product Assistant answers customers from product docs indexed in a vector database (RAG). Project Assistant connects LLMs through MCP to GitHub, Linear, Microsoft Teams, Slack and Datadog Bits AI SRE to help developers plan and troubleshoot.</p>
-            <ul class="tags"><li class="tag">RAG</li><li class="tag">Vector database</li><li class="tag">MCP</li></ul>
-            <div class="card-foot"><span class="org"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Professional work · National Datacare</span></div>
+            <ul class="tags"><li class="tag">RAG</li><li class="tag">Vector database</li><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#modelcontextprotocol"/></svg>MCP</li></ul>
+            <div class="card-foot"><span class="org"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Professional work</span></div>
           </article>
         </div>
 
@@ -708,7 +651,7 @@
             <div class="card-top"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg></span><span class="card-lang">Python</span></div>
             <h4 id="p-surveillance">Smart Surveillance &amp; Alert</h4>
             <p>Computer-vision surveillance system that monitors a live feed, detects anomalies, and raises real-time alerts for security scenarios.</p>
-            <ul class="tags"><li class="tag">OpenCV</li><li class="tag">Real-time</li></ul>
+            <ul class="tags"><li class="tag"><svg class="logo" aria-hidden="true"><use href="logos.svg#opencv"/></svg>OpenCV</li><li class="tag">Real-time</li></ul>
             <div class="card-foot"><a class="code-link" href="https://github.com/Dhana10/Smart-Suveillance-and-Alert-System" target="_blank" rel="noopener" aria-describedby="p-surveillance"><svg class="icon icon-fill" aria-hidden="true"><use href="#i-github"/></svg>Code<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
           </article>
           <article class="card reveal">
